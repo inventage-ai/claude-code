@@ -5,7 +5,7 @@ description: Attach screenshots that prove a UI change to a GitHub pull request 
 
 # Visual proof
 
-Every image you attach is a screenshot you took yourself against local seed data, and you have looked at it before it leaves the machine. An uploaded GitHub asset stays reachable after it is removed from the body; deleting it takes GitHub Support. A leak cannot be undone.
+Every image you attach is a screenshot you took yourself against local seed data, and you have looked at it before it leaves the machine. An uploaded GitHub asset stays reachable after it is removed from the body, and only GitHub Support can delete it.
 
 ## 1. Pick the shots
 
@@ -19,13 +19,15 @@ Hard guardrail: screenshots the user pasted (bug reports, links to uploads) and 
 
 ## 3. Capture
 
-Drive the browser with the `agent-browser` skill (login, navigation, `screenshot <path>`). Keep every pair comparable: same login, route, data and viewport (`agent-browser set viewport 1440 900`).
+Drive the browser with the `agent-browser` skill (login, navigation, `screenshot <path>`). Keep every pair comparable: same login, route, viewport (`agent-browser set viewport 1440 900`) and the same record on both sides.
+
+Show the change in its page: keep the navigation and the surrounding layout so the reader recognises where it is. Crop only browser chrome and empty space.
 
 Write images to a fresh `proof/` folder in the scratchpad, never into the repo. Take "before" shots from a worktree of the base branch running its own app instance. Switching branches under the running dev server (`git switch <base>`, capture, `git switch -`) is fine only for a frontend-only diff on a clean working tree.
 
 ## 4. Inspect every image
 
-Open each file with Read and look at it. Check for real names, HR or pay data, emails, tokens, URLs of shared environments, and anything that is not seed data. Drop or retake any image that fails. Done when you have viewed every file you are about to upload.
+Open each file with Read and look at it. Check for real names, HR or pay data, emails, tokens, URLs of shared environments, and anything that is not seed data. Seed data can borrow real names too (real companies, banks, brands): pick a record with a made-up name, or blur the region with Pillow (`ImageFilter.GaussianBlur` on the crop, pasted back) and look at the result again. Drop or retake any image that still fails. Done when you have viewed every file you are about to upload.
 
 ## 5. Attach
 
