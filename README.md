@@ -122,6 +122,25 @@ done
 direnv allow .
 ```
 
+### `visual-proof`
+
+Adds screenshots of a UI change to a GitHub pull request or issue. The skill plans one shot per affected state, captures each with [`agent-browser`](https://github.com/vercel-labs/agent-browser) against local seed data, and uploads them with `gh pr edit --attach`. Changed UI gets a before and after pair, side by side.
+
+GitHub keeps an uploaded asset reachable after it is removed from the body. The skill therefore takes every screenshot itself, from a generated seed, and looks at each image before uploading it. Screenshots pasted into the conversation and pages from shared environments stay out.
+
+Requires `agent-browser` and `gh` 2.108 or later, which has `--attach`. With an older `gh`, the skill falls back to GitHub's undocumented upload endpoint.
+
+```
+/plugin install visual-proof@inventage-ai-claude-code
+```
+
+**Usage:** ask for visual proof on a PR, or run:
+
+```
+/visual-proof:visual-proof
+```
+
+
 ## Documentation
 
 - [Create plugins](https://code.claude.com/docs/en/plugins) — how to build Claude Code plugins with skills, agents, hooks, and MCP servers

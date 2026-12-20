@@ -1,0 +1,10 @@
+{
+  "name": "visual-proof",
+  "description": "Attach screenshots that prove a UI change to a GitHub pull request or issue, taken from local seed data and checked before upload.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Peter Siska"
+  },
+  "license": "MIT",
+  "keywords": ["github", "pull-request", "screenshots", "agent-browser"]
+}
